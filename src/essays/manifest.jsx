@@ -12,7 +12,7 @@ const essays = [
     date: '2026-11-26',
     kind: 'moonshine',
     featured: true,
-    image: '/essays/building-the-map/media/shrinkwrap/prague.webp',
+    image: '/articles/building-the-map-spray.gif',
     load: () => import('./building-the-map'),
   },
   {
