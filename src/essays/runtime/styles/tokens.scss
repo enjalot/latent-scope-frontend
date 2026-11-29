@@ -1,8 +1,11 @@
-/* Moonshine article design tokens, scoped to .mn-article-root so they
-   never bleed into the rest of the latent-scope explorer. Mirrors the
-   latest moonshine still template tokens.css. */
+/* Moonshine article design tokens.
+   Custom properties live on :root so WebGL/Canvas figures that read theme
+   colors via getComputedStyle(document.documentElement) (e.g. --fig-bg,
+   --accent, --text) resolve identically to standalone Moonshine articles.
+   Layout and typography rules stay strictly scoped to .mn-article-root so
+   nothing leaks into the Scope explorer app. */
 
-.mn-article-root {
+:root {
   --article-width: 740px;
 
   --body-font: 'Source Serif 4', Georgia, serif;
@@ -65,7 +68,9 @@
     --error-bg: rgba(180, 60, 60, 0.18);
     --error-border: #8a4444;
   }
+}
 
+.mn-article-root {
   font-family: var(--body-font);
   font-size: var(--body-size);
   line-height: var(--line-height);
