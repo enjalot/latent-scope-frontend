@@ -2,11 +2,6 @@ import { createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
 import type { BakedFigure, FigureRegistry, InlineFigureRegistry } from './types';
 
-// Per-essay wiring: which figure components the markdown directives can
-// reference, where JSON fixtures live, and the route prefix used for
-// series prev/next links. The runtime components read this instead of
-// importing a global registry, so multiple essays can coexist in one app.
-
 export type EssayContextValue = {
   // Essay slug (route segment under /essays/).
   slug: string;
@@ -14,14 +9,16 @@ export type EssayContextValue = {
   figures: FigureRegistry;
   // Inline figure registry for :inline-viz{kind=...}.
   inlineFigures: InlineFigureRegistry;
+  // Base URL for all public assets of this essay, WITH trailing slash,
+  // e.g. `${import.meta.env.BASE_URL}essays/building-the-map/`.
+  assetBase: string;
   // Base URL prefix for useFixture() fetches, WITHOUT trailing slash,
   // e.g. `${import.meta.env.BASE_URL}essays/anisotropy/data`.
   fixtureBase: string;
   // Route path prefix for article links within the essay, e.g.
   // `/essays/anisotropy`. Series articles link to `${basePath}/${slug}`.
   basePath: string;
-  // Optional author-arranged figure layouts (content/figures/*.json in
-  // the moonshine template).
+  // Optional author-arranged figure layouts (content/figures/*.json).
   bakedFigures?: BakedFigure[];
 };
 
@@ -32,7 +29,7 @@ export function EssayProvider({
   children,
 }: {
   value: EssayContextValue;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   return <EssayContext.Provider value={value}>{children}</EssayContext.Provider>;
 }
@@ -43,6 +40,15 @@ export function useEssay(): EssayContextValue {
     throw new Error('useEssay must be used inside an <EssayProvider> (see MoonshineEssay)');
   }
   return ctx;
+}
+
+export function useOptionalEssay(): EssayContextValue | null {
+  return useContext(EssayContext);
+}
+
+export function useAssetUrl(relPath: string): string {
+  const { assetBase } = useEssay();
+  return `${assetBase}${relPath.replace(/^\/+/, '')}`;
 }
 
 export function getBakedFigure(

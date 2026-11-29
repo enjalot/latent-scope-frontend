@@ -1,0 +1,196 @@
+/* RecipeFlow: rows of step tiles in the built-in diagram's tile grammar. */
+
+.rf-wrap {
+  font-family: var(--heading-font);
+  color: var(--text);
+}
+
+.rf {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.rf[data-layout='split'] {
+  gap: 50px;
+}
+
+.rf-panels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 34px 12px;
+  align-items: start;
+}
+
+.rf-panel {
+  --rf-tone: var(--text-2);
+  position: relative;
+  margin: 0;
+  padding: 34px 6px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--rf-tone) 6%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.rf-panel[data-tone='flow'] {
+  --rf-tone: var(--dg-flow);
+}
+
+.rf-panel[data-tone='data'] {
+  --rf-tone: var(--dg-data);
+}
+
+/* The panel's name sits in its top right corner, clear of a link arriving at its first tile. */
+.rf-panel-label {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--rf-tone) 80%, var(--text));
+}
+
+.rf-row {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.rf-head {
+  padding: 0 6px;
+}
+
+.rf-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: help;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rf-cell:focus-visible {
+  outline: none;
+}
+
+.rf-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--fig-bg);
+  box-shadow: 0 1px 2px var(--shadow-edge);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.rf-cell[data-on='true'] .rf-tile,
+.rf-cell:focus-visible .rf-tile {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-light);
+}
+
+.rf-badge {
+  position: absolute;
+  top: -10px;
+  right: -20px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.rf-label {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.25;
+  max-width: 128px;
+  text-wrap: balance;
+}
+
+.rf-links {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.rf-link {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.rf-arrowhead {
+  fill: currentColor;
+}
+
+.rf-link-label {
+  font-family: var(--heading-font);
+  font-size: 13px;
+  font-weight: 600;
+  fill: currentColor;
+}
+
+.article .rf-say {
+  margin-top: 14px;
+  min-height: 4.4em;
+}
+
+.rf-say-glyph {
+  margin-right: 6px;
+}
+
+/* Phones: every row is a top-to-bottom list, label beside the tile. */
+.rf[data-narrow='true'] {
+  gap: 30px;
+}
+
+.rf[data-narrow='true'] .rf-row {
+  grid-template-columns: 1fr;
+  row-gap: 26px;
+}
+
+.rf[data-narrow='true'] .rf-panel {
+  gap: 26px;
+  padding: 38px 12px 14px;
+}
+
+.rf[data-narrow='true'] .rf-head {
+  padding: 0 12px;
+}
+
+.rf[data-narrow='true'] .rf-cell {
+  flex-direction: row;
+  gap: 16px;
+  padding: 0;
+  text-align: left;
+}
+
+.rf[data-narrow='true'] .rf-label {
+  max-width: none;
+}
+
+.rf[data-narrow='true'] .rf-badge {
+  right: -16px;
+}

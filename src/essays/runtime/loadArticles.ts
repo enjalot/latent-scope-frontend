@@ -32,6 +32,7 @@ export function parseFrontmatter(md: string): {
   const data: Record<string, unknown> = {};
   const lines = m[1].split(/\r?\n/);
   let listKey: string | null = null;
+  let scalarKey: string | null = null;
 
   for (const line of lines) {
     if (!line.trim() || line.trim().startsWith('#')) continue;
@@ -43,6 +44,12 @@ export function parseFrontmatter(md: string): {
       continue;
     }
 
+    // Folded multiline scalar continuation: `  more text...`
+    if (/^\s+\S/.test(line) && scalarKey && typeof data[scalarKey] === 'string') {
+      data[scalarKey] = `${data[scalarKey]} ${line.trim()}`;
+      continue;
+    }
+
     const kv = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
     if (!kv) continue;
     const [, key, rawValue] = kv;
@@ -50,9 +57,11 @@ export function parseFrontmatter(md: string): {
       // Could be the start of a block list.
       data[key] = [];
       listKey = key;
+      scalarKey = null;
     } else {
       data[key] = parseScalar(rawValue);
       listKey = null;
+      scalarKey = key;
     }
   }
 

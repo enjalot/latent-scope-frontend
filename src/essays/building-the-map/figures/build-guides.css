@@ -1,0 +1,244 @@
+/* Styles for Part I conceptual illustrations (BuildGuides.tsx).
+   Marks and legends come from kit/kit.css; tokens only, so light and dark stay coherent. */
+
+.bg-tri,
+.bg-lookup {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  font-family: var(--heading-font);
+}
+
+@media (max-width: 640px) {
+  .bg-tri,
+  .bg-lookup {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bg-card,
+.bg-lookup-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.article .bg-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.bg-mini-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.bg-seam line {
+  stroke: var(--text-2);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+
+.bg-score {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.bg-score li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.bg-score li[data-ok='false'] {
+  color: var(--text-2);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--text-2) 55%, transparent);
+}
+
+.bg-verdict {
+  flex: none;
+}
+
+.article .bg-card-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* Centroid ladder */
+.bg-ladder {
+  border: none;
+  background: transparent;
+  overflow: visible;
+}
+
+.bg-plane {
+  fill: var(--bg);
+  stroke: var(--border);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bg-ladder {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.bg-flat circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.bg-lineage {
+  stroke: var(--text);
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.bg-hint {
+  color: var(--text-2);
+}
+
+.bg-plane[data-active='true'] {
+  stroke: var(--text-2);
+}
+
+.bg-rung-tile {
+  fill: var(--fig-bg);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+/* Local frame */
+.bg-nbr-link {
+  stroke: var(--text-2);
+  stroke-width: 1;
+  opacity: 0.32;
+}
+
+.bg-nbr-link[data-gap='true'] {
+  opacity: 0.85;
+  stroke-width: 1.4;
+}
+
+.bg-axes line {
+  stroke: var(--text);
+  stroke-width: 1.6;
+}
+
+.bg-axes path {
+  fill: var(--text);
+}
+
+.bg-yank {
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  opacity: 0.55;
+}
+
+.bg-moving {
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.bg-say-tall {
+  min-height: 4.6em;
+}
+
+/* Client lookup */
+.bg-lookup-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bg-lookup-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bg-lookup-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.bg-lookup-badge {
+  margin-left: auto;
+  font-family: var(--mono-font);
+  font-size: 13px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.article .bg-lookup-detail {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.sw-rooms {
+  margin-top: 6px;
+}
+
+.sw-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.sw-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sw-swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+}
+
+.sw-swatch-own {
+  background: var(--set-0);
+}
+
+.sw-swatch-add {
+  background: var(--set-3);
+}
+
+.bg-halo {
+  paint-order: stroke;
+  stroke: var(--fig-bg);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}

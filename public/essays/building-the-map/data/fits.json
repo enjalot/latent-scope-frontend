@@ -1,0 +1,162 @@
+[
+ {
+  "key": "churches",
+  "kind": "joined",
+  "set": "bl250k",
+  "setName": "British Library engravings",
+  "image": "media/fits/churches.webp",
+  "tile": 128,
+  "arrived": 453,
+  "room": "Gothic church exteriors",
+  "roomImages": 17672
+ },
+ {
+  "key": "ships",
+  "kind": "joined",
+  "set": "bl250k",
+  "setName": "British Library engravings",
+  "image": "media/fits/ships.webp",
+  "tile": 128,
+  "arrived": 692,
+  "room": "Historical sailing ship seascapes",
+  "roomImages": 16148
+ },
+ {
+  "key": "maps",
+  "kind": "joined",
+  "set": "bl250k",
+  "setName": "British Library engravings",
+  "image": "media/fits/maps.webp",
+  "tile": 128,
+  "arrived": 1293,
+  "room": "Flat political reference maps",
+  "roomImages": 24600
+ },
+ {
+  "key": "cravats",
+  "kind": "joined",
+  "set": "bl250k",
+  "setName": "British Library engravings",
+  "image": "media/fits/cravats.webp",
+  "tile": 128,
+  "arrived": 3127,
+  "room": "Elderly Men in Cravats",
+  "roomImages": 9765
+ },
+ {
+  "key": "warfilm",
+  "kind": "joined",
+  "set": "prelinger",
+  "setName": "Prelinger film frames",
+  "image": "media/fits/warfilm.webp",
+  "tile": 128,
+  "arrived": 41,
+  "room": "WWI and WWII war film stills",
+  "roomImages": 5057
+ },
+ {
+  "key": "farm",
+  "kind": "joined",
+  "set": "prelinger",
+  "setName": "Prelinger film frames",
+  "image": "media/fits/farm.webp",
+  "tile": 128,
+  "arrived": 30,
+  "room": "Farm machinery in fields",
+  "roomImages": 12646
+ },
+ {
+  "key": "swirls",
+  "kind": "joined",
+  "set": "nct_crc",
+  "setName": "Colorectal histology",
+  "image": "media/fits/swirls.webp",
+  "tile": 128,
+  "arrived": 114,
+  "room": "Glowing psychedelic swirl art",
+  "roomImages": 25365
+ },
+ {
+  "key": "planets",
+  "kind": "joined",
+  "set": "gz2",
+  "setName": "Galaxy Zoo 2",
+  "image": "media/fits/planets.webp",
+  "tile": 128,
+  "arrived": 763,
+  "room": "Alien planet CGI renders",
+  "roomImages": 20496
+ },
+ {
+  "key": "townscapes",
+  "kind": "beside",
+  "set": "bl250k",
+  "setName": "British Library engravings",
+  "image": "media/fits/townscapes.webp",
+  "tile": 128,
+  "arrived": 5823,
+  "newRoom": "Engraved Nineteenth-Century Townscapes",
+  "room": "Small-town steepled churches",
+  "roomImages": 6244
+ },
+ {
+  "key": "xrays",
+  "kind": "beside",
+  "set": "nih_cxr",
+  "setName": "Chest X-rays",
+  "image": "media/fits/xrays.webp",
+  "tile": 128,
+  "arrived": 23738,
+  "newRoom": "Chest X-Ray Radiographs",
+  "room": "Medical skeleton pain diagrams",
+  "roomImages": 15894
+ },
+ {
+  "key": "initials",
+  "kind": "beside",
+  "set": "bl250k",
+  "setName": "British Library engravings",
+  "image": "media/fits/initials.webp",
+  "tile": 128,
+  "arrived": 22458,
+  "newRoom": "Decorative Initial Letters",
+  "room": "Finance desk calculators and charts",
+  "roomImages": 7295
+ },
+ {
+  "key": "galaxies",
+  "kind": "beside",
+  "set": "gz2",
+  "setName": "Galaxy Zoo 2",
+  "image": "media/fits/galaxies.webp",
+  "tile": 128,
+  "arrived": 25842,
+  "newRoom": "Spiral Unbarred Galaxies 10",
+  "room": "Alien planet CGI renders",
+  "roomImages": 20496
+ },
+ {
+  "key": "cells",
+  "kind": "beside",
+  "set": "rxrx1",
+  "setName": "RxRx1 cell microscopy",
+  "image": "media/fits/cells.webp",
+  "tile": 128,
+  "arrived": 16236,
+  "newRoom": "Huvec Cell Assay 1",
+  "room": "Festive stag and reindeer decor",
+  "roomImages": 5895
+ },
+ {
+  "key": "cells3",
+  "kind": "beside",
+  "set": "rxrx3",
+  "setName": "RxRx3 cell microscopy",
+  "image": "media/fits/cells3.webp",
+  "tile": 128,
+  "arrived": 19182,
+  "newRoom": "RxRx3 Crispr 3",
+  "room": "Festive stag and reindeer decor",
+  "roomImages": 5895
+ }
+]

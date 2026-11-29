@@ -1,0 +1,36 @@
+.ls-cl-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.ls-cl-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.article .ls-cl-side-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ls-cl-curve {
+  background: var(--bg);
+}
+
+.article .ls-cl-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+@media (max-width: 680px) {
+  .ls-cl-grid {
+    grid-template-columns: 1fr;
+  }
+}

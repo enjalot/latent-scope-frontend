@@ -1,47 +1,38 @@
-// Registry of every essay published on the site. App.jsx builds routes
-// from this list (each entry is lazy-loaded, so an essay's code only
-// downloads when its route is visited) and Home.jsx renders its Essays
-// section from it.
-//
-// Fields:
-//   slug        route segment: /essays/<slug>
-//   title       display title (Home page + cards)
-//   description one-line subtitle
-//   date        publish date (YYYY-MM-DD)
-//   kind        'moonshine' | 'moonshine-series' | 'legacy'
-//               moonshine kinds also get a /essays/<slug>/:article route
-//               (used by series articles; harmless for single articles)
-//   load        dynamic import of the essay's routable component
-//   image       optional thumbnail for the Home page card
-//   hidden      optional: exclude from the Home page (still routable)
+// Registry of every article published on latent.estate. App.jsx builds
+// routes from this list (each entry is lazy-loaded so an article's code
+// only downloads when visited) and Home.jsx renders the Articles section
+// from it.
 
 const essays = [
   {
+    slug: 'building-the-map',
+    title: 'Latent Basemap: Building and growing a map of 100 million images',
+    description:
+      'Latent Basemap is a technique for building large scale dimensionality reduction maps, we introduce it by mapping 104 million images from the MONET dataset.',
+    date: '2026-11-26',
+    kind: 'moonshine',
+    featured: true,
+    image: '/essays/building-the-map/media/shrinkwrap/prague.webp',
+    load: () => import('./building-the-map'),
+  },
+  {
+    slug: 'latent-scope',
+    title: 'Latent Scope: Finding Structure in Unstructured Data',
+    description:
+      'A guide to the open-source Latent Scope workflow — ingesting text or images, embedding, projecting with UMAP, clustering, labeling with LLMs, and exploring annotated scopes.',
+    date: '2026-11-27',
+    kind: 'moonshine',
+    image: '/essays/latent-scope/media/header.webp',
+    load: () => import('./latent-scope'),
+  },
+  {
     slug: 'nav-by-sim',
     title: 'Navigating by Similarity',
-    description: 'High-dimensional Wayfinding with Sparse Autoencoders',
+    description: 'High-dimensional wayfinding with Sparse Autoencoders.',
     date: '2025-03-17',
     kind: 'legacy',
     image: '/navbysim/navbysim.png',
     load: () => import('./nav-by-sim'),
-  },
-  {
-    slug: 'touch-tokens',
-    title: 'Touch Tokens',
-    description: 'Feeling out the building blocks of embeddings',
-    date: '2025-03-18',
-    kind: 'legacy',
-    hidden: true, // unpublished draft
-    load: () => import('./touch-tokens'),
-  },
-  {
-    slug: 'dim-reduction',
-    title: 'What Dimensionality Reduction Preserves',
-    description:
-      'A ten-part tour of dimensionality reduction methods, organized by what they try to preserve: PCA, t-SNE, UMAP, PHATE, Mapper, self-organizing maps, hyperbolic embeddings, and beyond.',
-    date: '2026-07-03',
-    kind: 'moonshine-series',
-    load: () => import('./dim-reduction'),
   },
   {
     slug: 'anisotropy',
@@ -50,7 +41,27 @@ const essays = [
       'Why random pairs of embeddings can look suspiciously similar, and what that does to every cosine, neighbor graph, and 2D map we compute.',
     date: '2026-07-03',
     kind: 'moonshine',
+    hidden: true,
     load: () => import('./anisotropy'),
+  },
+  {
+    slug: 'dim-reduction',
+    title: 'What Dimensionality Reduction Preserves',
+    description:
+      'A ten-part tour of dimensionality reduction methods, organized by what they try to preserve: PCA, t-SNE, UMAP, PHATE, Mapper, self-organizing maps, hyperbolic embeddings, and beyond.',
+    date: '2026-07-03',
+    kind: 'moonshine-series',
+    hidden: true,
+    load: () => import('./dim-reduction'),
+  },
+  {
+    slug: 'touch-tokens',
+    title: 'Touch Tokens',
+    description: 'Feeling out the building blocks of embeddings.',
+    date: '2025-03-18',
+    kind: 'legacy',
+    hidden: true,
+    load: () => import('./touch-tokens'),
   },
 ];
 

@@ -1,0 +1,10 @@
+.ls-stab-trail {
+  stroke: var(--ls-old);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  opacity: 0.42;
+}
+
+.ls-stab-pt {
+  transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
+}

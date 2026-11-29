@@ -1,11 +1,12 @@
-import { useEffect } from 'react';
-import ReactMarkdown from 'react-markdown';
+import { useCallback, useEffect } from 'react';
+import ReactMarkdown, { defaultUrlTransform } from 'react-markdown';
 import remarkDirective from 'remark-directive';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import { Link } from 'react-router-dom';
 import directiveHandler from '../directive-handler';
+import rehypeTables from '../rehype-tables';
 import { useArticleStore } from '../store';
 import { useEssay } from '../EssayContext';
 import Figure from './Figure';
@@ -21,14 +22,12 @@ type Props = {
 
 export default function Article({ article, all }: Props) {
   const clearPinned = useArticleStore((s) => s.clearPinned);
-  const { basePath } = useEssay();
+  const { basePath, assetBase } = useEssay();
 
   useEffect(() => {
-    document.title = article.title;
+    document.title = `${article.title} — Latent Estate`;
   }, [article.title]);
 
-  // Escape releases a pinned term highlight, matching the
-  // "click again to unpin" affordance with a keyboard path.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') clearPinned();
@@ -37,8 +36,15 @@ export default function Article({ article, all }: Props) {
     return () => window.removeEventListener('keydown', onKey);
   }, [clearPinned]);
 
-  // Sibling navigation: if this article is part of a series, surface
-  // prev/next links in the footer.
+  // Resolve essay-relative `media/...` image URLs against this essay's public dir.
+  const urlTransform = useCallback(
+    (url: string) => {
+      if (url.startsWith('media/')) return `${assetBase}${url}`;
+      return defaultUrlTransform(url);
+    },
+    [assetBase]
+  );
+
   const siblings = article.series
     ? all
         .filter((a) => a.series === article.series)
@@ -57,11 +63,8 @@ export default function Article({ article, all }: Props) {
 
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath, remarkDirective, directiveHandler]}
-        rehypePlugins={[rehypeKatex]}
-        // react-markdown's Components type only enumerates known HTML
-        // tag names; our directive handler emits dashed custom tag
-        // names (mn-figure, mn-term, mn-inline-viz) that react-markdown
-        // happily looks up at runtime, so we widen the type here.
+        rehypePlugins={[rehypeKatex, rehypeTables]}
+        urlTransform={urlTransform}
         components={
           {
             'mn-figure': Figure,

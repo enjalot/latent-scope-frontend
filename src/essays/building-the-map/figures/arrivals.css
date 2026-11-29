@@ -1,0 +1,35 @@
+/* Colours for the seven arriving collections (in order of arrival), shared by the map and the example strips.
+   Chosen to stay apart from each other and from the grey of the original map, in light and dark. */
+:root {
+  --set-0: #b45309; --set-1: #7c3aed; --set-2: #be185d; --set-3: #0e7490; --set-4: #4d7c0f; --set-5: #1d4ed8; --set-6: #b91c1c;
+  --map-old: #6a6a82; --map-joined-mix: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --set-0: #fbbf24; --set-1: #c4b5fd; --set-2: #f9a8d4; --set-3: #67e8f9; --set-4: #bef264; --set-5: #93c5fd; --set-6: #fca5a5; --map-old: #8888a6; --map-joined-mix: #ffffff; }
+}
+.arr { font-family: var(--heading-font); color: var(--text); }
+.arr-stage { position: relative; background: var(--fig-bg); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; touch-action: pan-y; }
+.arr-stage canvas { display: block; width: 100%; cursor: grab; }
+.arr-stage canvas:active { cursor: grabbing; }
+.arr-now { position: absolute; left: 12px; top: 10px; right: 12px; font-size: 15px; line-height: 1.35; pointer-events: none; text-shadow: 0 0 6px var(--fig-bg), 0 0 2px var(--fig-bg); }
+.arr-now b { font-weight: 600; }
+.arr-now span { display: block; font-size: 13px; color: var(--text-2); }
+.arr-legend { position: absolute; left: 12px; bottom: 10px; font-size: 13px; color: var(--text-2); display: flex; flex-wrap: wrap; gap: 4px 14px; pointer-events: none; text-shadow: 0 0 6px var(--fig-bg); }
+.arr-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: baseline; }
+.arr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.arr-bar button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--fig-bg); color: var(--text-2); cursor: pointer; }
+.arr-bar button[aria-pressed='true'] { color: var(--text); border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+.arr-bar button i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.arr-bar .arr-play { min-width: 64px; color: var(--text); }
+.arr-missing { padding: 24px; font-size: 14px; color: var(--text-2); }
+
+.fits { font-family: var(--heading-font); }
+.fits-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.fits-pick span { flex-basis: 100%; font-size: 13px; color: var(--text-2); margin-top: 4px; }
+.fits-pick button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--fig-bg); color: var(--text-2); cursor: pointer; }
+.fits-pick button[aria-pressed='true'] { color: var(--text); border-color: var(--text); }
+.fits-row { margin-bottom: 10px; }
+.fits-row p { margin: 0 0 4px; font-size: 14px; line-height: 1.35; color: var(--text); }
+.fits-row p small { font-size: 13px; color: var(--text-2); }
+.fits-row p i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.fits-strip { width: 100%; aspect-ratio: 6 / 1; background-size: 100% 200%; background-repeat: no-repeat; border-radius: 4px; }

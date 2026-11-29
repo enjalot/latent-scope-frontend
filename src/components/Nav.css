@@ -1,36 +1,123 @@
-nav {
+.site-nav {
   position: fixed;
   top: 0;
-  width: 100%;
+  left: 0;
+  right: 0;
   z-index: 100;
-  height: 40px;
-  line-height: 40px;
-  background-color: lightsalmon;
+  height: 52px;
+  background: rgba(250, 250, 250, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e2e2e8;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
 }
 
-nav ul {
-  margin: 0;
-  padding: 0;
-  /* text-align: center; */
+.site-nav--compact {
+  height: 44px;
 }
 
-nav li {
-  display: inline-block;
-  margin: 0 10px;
+.site-nav__inner {
+  max-width: 1120px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
-nav li a {
-  color: black;
+
+.site-nav--compact .site-nav__inner {
+  max-width: none;
+  padding: 0 1rem;
+}
+
+.site-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #1a1a2e;
   text-decoration: none;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 1.2em;
-  font-weight: bold;
-}
-nav li a:hover {
-  color: slateblue;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
-nav .settings {
-  position:absolute;
-  right: 10px;
+.site-nav__brand:hover {
+  color: #2563eb;
+}
 
+.site-nav__mark {
+  display: inline-flex;
+  align-items: center;
+  color: #2563eb;
+}
+
+.site-nav__title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  font-size: 0.92rem;
+}
+
+.site-nav__ext,
+.site-nav__discord {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #4a4a6a;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s;
+  white-space: nowrap;
+}
+
+.site-nav__ext:hover,
+.site-nav__discord:hover {
+  color: #1a1a2e;
+}
+
+@media (prefers-color-scheme: dark) {
+  .site-nav {
+    background: rgba(20, 21, 34, 0.88);
+    border-bottom-color: #32354c;
+  }
+
+  .site-nav__brand {
+    color: #e8e6dd;
+  }
+
+  .site-nav__brand:hover {
+    color: #60a5fa;
+  }
+
+  .site-nav__mark {
+    color: #60a5fa;
+  }
+
+  .site-nav__ext,
+  .site-nav__discord {
+    color: #a0a0b4;
+  }
+
+  .site-nav__ext:hover,
+  .site-nav__discord:hover {
+    color: #e8e6dd;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-nav__inner {
+    padding: 0 0.85rem;
+  }
+  .site-nav__links {
+    gap: 0.85rem;
+    font-size: 0.88rem;
+  }
 }

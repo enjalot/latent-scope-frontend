@@ -1,0 +1,140 @@
+[
+ {
+  "key": "birds",
+  "label": "songbirds",
+  "image": "media/neighbors/birds.webp",
+  "note": "Three adjacent bird rooms: blue bokeh photos, yellow close-ups, and painted bluebird artwork.",
+  "rooms": [
+   {
+    "id": 286,
+    "name": "Vivid blue bokeh songbirds",
+    "count": 110193
+   },
+   {
+    "id": 295,
+    "name": "Yellow songbird close-ups",
+    "count": 54522
+   },
+   {
+    "id": 293,
+    "name": "Painted bluebird artwork",
+    "count": 71309
+   }
+  ]
+ },
+ {
+  "key": "churches",
+  "label": "churches",
+  "image": "media/neighbors/churches.webp",
+  "note": "Gothic facades sit directly beside Italian Romanesque exteriors and twin-spire cathedral skylines.",
+  "rooms": [
+   {
+    "id": 318,
+    "name": "Head-on Gothic church facades",
+    "count": 74741
+   },
+   {
+    "id": 328,
+    "name": "Italian Romanesque church exteriors",
+    "count": 53368
+   },
+   {
+    "id": 313,
+    "name": "Twin-spire cathedral city skylines",
+    "count": 91613
+   }
+  ]
+ },
+ {
+  "key": "cars",
+  "label": "sports cars",
+  "image": "media/neighbors/cars.webp",
+  "note": "The map separates rear-view sports cars, head-on Ferrari front views, and low-angle race track action.",
+  "rooms": [
+   {
+    "id": 78,
+    "name": "Rear-view modern sports cars",
+    "count": 87913
+   },
+   {
+    "id": 1572,
+    "name": "Head-on Ferrari front views",
+    "count": 35128
+   },
+   {
+    "id": 80,
+    "name": "Low-angle race track action",
+    "count": 47198
+   }
+  ]
+ },
+ {
+  "key": "plants",
+  "label": "houseplants",
+  "image": "media/neighbors/plants.webp",
+  "note": "Glossy indoor foliage sits beside aloe and agave rosettes and potted cactus specimens.",
+  "rooms": [
+   {
+    "id": 0,
+    "name": "Potted Glossy-Leaf Houseplants",
+    "count": 67542
+   },
+   {
+    "id": 13,
+    "name": "Aloe and agave rosettes",
+    "count": 55843
+   },
+   {
+    "id": 8,
+    "name": "Potted cactus specimens",
+    "count": 30371
+   }
+  ]
+ },
+ {
+  "key": "london",
+  "label": "London",
+  "image": "media/neighbors/london.webp",
+  "note": "Tower Bridge views sit right next to Big Ben and Parliament and central London red buses.",
+  "rooms": [
+   {
+    "id": 210,
+    "name": "Tower Bridge Thames views",
+    "count": 18913
+   },
+   {
+    "id": 201,
+    "name": "Big Ben and Parliament",
+    "count": 69672
+   },
+   {
+    "id": 215,
+    "name": "Central London red buses",
+    "count": 33345
+   }
+  ]
+ },
+ {
+  "key": "ships",
+  "label": "sailing ships",
+  "image": "media/neighbors/ships.webp",
+  "note": "Heritage tall ships sit next to painted romantic ships at sea and racing sailboats under full sail.",
+  "rooms": [
+   {
+    "id": 272,
+    "name": "Heritage square-rigged tall ships",
+    "count": 40106
+   },
+   {
+    "id": 276,
+    "name": "Romantic ships at sea",
+    "count": 61136
+   },
+   {
+    "id": 273,
+    "name": "Racing sailboats under full sail",
+    "count": 70030
+   }
+  ]
+ }
+]

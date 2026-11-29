@@ -6,22 +6,23 @@
  *
  * What it does:
  *   - content/*.md                → src/essays/<slug>/content/
+ *   - content/figures/*.json      → src/essays/<slug>/content/figures/ (if present)
  *   - src/figures/** (used only)  → src/essays/<slug>/figures/
  *       - only figures whose registry id appears in the content markdown
  *         (:::figure{id=...} / :inline-viz{kind=...}) are copied
+ *       - copies local helper modules (.ts, .tsx, .css) imported by those figures
  *       - imports of the template runtime (../components/*, ../store,
- *         ./lib/data, ./lib/params, ../lib/*) are rewritten to point at
- *         src/essays/runtime/
+ *         ./DiagramFigure, ./diagram/*, ./drag/*, ./lib/data, ./lib/params,
+ *         ../lib/*) are rewritten to point at src/essays/runtime/
+ *       - direct `import.meta.env.BASE_URL` asset fetches in figures are
+ *         scoped to `${import.meta.env.BASE_URL}essays/<slug>/`
  *       - figures/registry.ts is regenerated with only the used entries
  *   - public/data/**              → public/essays/<slug>/data/
+ *   - public/media/**             → public/essays/<slug>/media/
  *
- * It does NOT copy the template runtime itself (Article/Figure/Term/...)
- * — that lives once at src/essays/runtime/. Authoring chrome (edit HUD,
- * feedback, knobs, velite config) is never copied.
- *
- * Idempotent: re-running fully overwrites src/essays/<slug>/content,
- * src/essays/<slug>/figures and public/essays/<slug>/data. The essay's
- * index.tsx is only written if missing, so hand-tuning survives re-syncs.
+ * Authoring chrome (edit HUD, feedback, knobs, velite config) is never copied.
+ * Diagram layouts and Tabler icons are baked at `vite build` time by the
+ * moonshine Vite plugins in vite.config.js.
  */
 
 import fs from 'node:fs';
@@ -52,12 +53,13 @@ if (!fs.existsSync(path.join(SRC, 'content'))) {
 const essayDir = path.join(REPO, 'src', 'essays', slug);
 const figuresDest = path.join(essayDir, 'figures');
 const contentDest = path.join(essayDir, 'content');
-const dataDest = path.join(REPO, 'public', 'essays', slug, 'data');
+const bakedDest = path.join(contentDest, 'figures');
+const publicEssayDest = path.join(REPO, 'public', 'essays', slug);
+const dataDest = path.join(publicEssayDest, 'data');
+const mediaDest = path.join(publicEssayDest, 'media');
 
-// Files never copied, regardless of usage. DiagramFigure/FlowDiagram
-// depend on @xyflow/react + velite-baked layouts, which the runtime here
-// does not carry.
-const FIGURE_EXCLUDE = new Set(['DiagramFigure.tsx', 'FlowDiagram.tsx']);
+// Legacy ReactFlow figure never copied; DiagramFigure is owned by runtime/.
+const FIGURE_EXCLUDE = new Set(['FlowDiagram.tsx', 'DiagramFigure.tsx', 'AuthoredDiagram.tsx']);
 // figures/lib files owned by the runtime (rewritten, never copied).
 const RUNTIME_LIB = new Set(['data.tsx', 'data.ts', 'params.ts']);
 
@@ -65,13 +67,8 @@ const RUNTIME_LIB = new Set(['data.tsx', 'data.ts', 'params.ts']);
 
 fs.rmSync(contentDest, { recursive: true, force: true });
 fs.mkdirSync(contentDest, { recursive: true });
-// Series projects keep their articles in content/series/*.md (the still
-// template's velite config flattens that to slugs like `series-01-…`).
-// Here articles are slugged from their filename, so copy series files
-// flat under content/ with clean names; `series/index.md` becomes
-// `series-index.md`, the slug the runtime's SeriesIndex treats as the
-// series intro.
-const contentSources = []; // { from, destName }
+
+const contentSources = [];
 for (const f of fs.readdirSync(path.join(SRC, 'content'))) {
   if (f.endsWith('.md')) contentSources.push({ from: path.join(SRC, 'content', f), destName: f });
 }
@@ -92,13 +89,8 @@ for (const { from, destName } of contentSources) {
   mdFiles.push(destName);
 }
 console.log(`content: copied ${mdFiles.length} markdown file(s)`);
-if (fs.existsSync(path.join(SRC, 'content', 'figures'))) {
-  console.log(
-    'note: content/figures/*.json (baked diagram layouts) not copied — DiagramFigure is not part of the ported runtime'
-  );
-}
 
-// Which figure ids / inline kinds does the content actually use?
+// Copy author-arranged diagram JSON files if present and referenced by used figures.
 const contentText = mdFiles
   .map((f) => fs.readFileSync(path.join(contentDest, f), 'utf8'))
   .join('\n');
@@ -111,22 +103,33 @@ const usedKinds = new Set(
 console.log(`content: uses figures [${[...usedIds].join(', ')}]`);
 if (usedKinds.size) console.log(`content: uses inline kinds [${[...usedKinds].join(', ')}]`);
 
+let bakedCount = 0;
+const srcBakedDir = path.join(SRC, 'content', 'figures');
+if (fs.existsSync(srcBakedDir)) {
+  const jsonFiles = fs
+    .readdirSync(srcBakedDir)
+    .filter((f) => f.endsWith('.json') && usedIds.has(f.replace(/\.json$/, '')));
+  if (jsonFiles.length) {
+    fs.mkdirSync(bakedDest, { recursive: true });
+    for (const f of jsonFiles) {
+      fs.copyFileSync(path.join(srcBakedDir, f), path.join(bakedDest, f));
+      bakedCount++;
+    }
+    console.log(`content: copied ${bakedCount} baked figure layout(s)`);
+  }
+}
+
 // ---------------------------------------------------------------- registry
 
 const registryPath = path.join(SRC, 'src', 'figures', 'registry.ts');
 const registrySrc = fs.existsSync(registryPath) ? fs.readFileSync(registryPath, 'utf8') : '';
 
-// import Name from './File' / import Name, { A as b } from './File' /
-// import { A, B as c } from './File'  (named-only is the common form in
-// older template vintages).
-const importRe = /import\s+(?:(\w+)\s*,\s*)?(?:(\w+)|\{([^}]*)\})\s*from\s+'(\.[^']+)'/g;
-const imports = []; // { def, named: string, path }
+const importRe = /import\s+(?:(\w+)\s*,\s*)?(?:(\w+)|\{([^}]*)\})\s*from\s+['"](\.[^'"]+)['"]/g;
+const imports = [];
 for (const m of registrySrc.matchAll(importRe)) {
   imports.push({ def: m[1] || m[2] || '', named: m[3] || '', path: m[4] });
 }
 
-// Entries inside `export const figures = { ... }` — values are flat
-// object literals (no nested braces in the template).
 function parseEntries(objSrc) {
   const entries = [];
   for (const m of objSrc.matchAll(/(['"]?)([\w-]+)\1:\s*\{([^{}]*)\}/g)) {
@@ -149,7 +152,6 @@ function sliceObject(source, marker) {
 
 const figureEntries = parseEntries(sliceObject(registrySrc, 'export const figures'));
 const inlineSrc = sliceObject(registrySrc, 'export const inlineFigures');
-// inline entries: 'kind': Component (possibly with `as ...` cast)
 const inlineEntries = [...inlineSrc.matchAll(/(['"]?)([\w-]+)\1:\s*(\w+)/g)].map((m) => ({
   kind: m[2],
   component: m[3],
@@ -163,15 +165,12 @@ if (missing.length) {
   console.warn(`warning: content references unregistered figure ids: ${missing.join(', ')}`);
 }
 
-// Identifiers referenced by kept entries → which imports to keep.
 const referenced = new Set();
 for (const e of keptFigures) {
   for (const m of e.body.matchAll(/:\s*(\w+)/g)) referenced.add(m[1]);
 }
 for (const e of keptInline) referenced.add(e.component);
 
-// Local binding names of an import's named specifiers: the alias when
-// `A as b`, otherwise the exported name itself.
 function namedLocals(named) {
   return named
     .split(',')
@@ -196,23 +195,42 @@ const keptImports = imports.filter((imp) => {
 fs.rmSync(figuresDest, { recursive: true, force: true });
 fs.mkdirSync(figuresDest, { recursive: true });
 
-// Rewrite template-runtime imports in a copied figure file. `depth` is
-// the file's directory depth below figures/ (0 = figures/X.tsx).
+// Rewrite template-runtime imports and BASE_URL asset paths in copied figure files.
 function rewriteImports(code, depth) {
-  const up = '../'.repeat(depth); // back to figures/
-  const runtime = `${'../'.repeat(depth + 2)}runtime`; // src/essays/runtime
-  return code
-    // figures/lib/data + figures/lib/params are runtime-owned
-    .replace(/from\s+'(?:\.{1,2}\/)+lib\/data'/g, `from '${runtime}/lib/data'`)
-    .replace(/from\s+'(?:\.{1,2}\/)+lib\/params'/g, `from '${runtime}/lib/params'`)
-    // template components / store / lib (imported by figures via ../)
-    .replace(/from\s+'(?:\.{1,2}\/)+components\/(\w+)'/g, `from '${runtime}/components/$1'`)
-    .replace(/from\s+'(?:\.{1,2}\/)+store'/g, `from '${runtime}/store'`)
-    .replace(/from\s+'(?:\.{1,2}\/)+lib\/directive-handler'/g, `from '${runtime}/directive-handler'`)
-    .replace(/from\s+'(?:\.{1,2}\/)+lib\/types'/g, `from '${runtime}/types'`)
-    .replace(/from\s+'(?:\.{1,2}\/)+lib\/bakedFigures'/g, `from '${runtime}/EssayContext'`)
-    // registry stays local to the essay
-    .replace(/from\s+'(?:\.{1,2}\/)+registry'/g, `from '${up === '' ? './' : up}registry'`);
+  const up = '../'.repeat(depth);
+  const runtime = `${'../'.repeat(depth + 2)}runtime`;
+  return (
+    code
+      // figures/lib/data + figures/lib/params are runtime-owned
+      .replace(/from\s+['"](?:\.{1,2}\/)+lib\/data['"]/g, `from '${runtime}/lib/data'`)
+      .replace(/from\s+['"](?:\.{1,2}\/)+lib\/params['"]/g, `from '${runtime}/lib/params'`)
+      // DiagramFigure + diagram/* + drag/* are runtime-owned
+      .replace(
+        /from\s+['"](?:\.{1,2}\/)+DiagramFigure['"]/g,
+        `from '${runtime}/components/DiagramFigure'`
+      )
+      .replace(
+        /from\s+['"](?:\.{1,2}\/)+diagram\/([^'"]+)['"]/g,
+        `from '${runtime}/diagram/$1'`
+      )
+      .replace(/from\s+['"](?:\.{1,2}\/)+drag\/([^'"]+)['"]/g, `from '${runtime}/drag/$1'`)
+      // template components / store / lib (imported by figures via ../)
+      .replace(
+        /from\s+['"](?:\.{1,2}\/)+components\/(\w+)['"]/g,
+        `from '${runtime}/components/$1'`
+      )
+      .replace(/from\s+['"](?:\.{1,2}\/)+store['"]/g, `from '${runtime}/store'`)
+      .replace(
+        /from\s+['"](?:\.{1,2}\/)+lib\/directive-handler['"]/g,
+        `from '${runtime}/directive-handler'`
+      )
+      .replace(/from\s+['"](?:\.{1,2}\/)+lib\/types['"]/g, `from '${runtime}/types'`)
+      .replace(/from\s+['"](?:\.{1,2}\/)+lib\/bakedFigures['"]/g, `from '${runtime}/EssayContext'`)
+      // registry stays local to the essay
+      .replace(/from\s+['"](?:\.{1,2}\/)+registry['"]/g, `from '${up === '' ? './' : up}registry'`)
+      // Scope direct BASE_URL asset fetches (data/... and media/...) to this essay
+      .replace(/\bimport\.meta\.env\.BASE_URL\b/g, `\`\${import.meta.env.BASE_URL}essays/${slug}/\``)
+  );
 }
 
 const copiedFiles = [];
@@ -224,21 +242,36 @@ function copyFigureFile(relPath) {
   }
   const to = path.join(figuresDest, relPath);
   fs.mkdirSync(path.dirname(to), { recursive: true });
+
+  if (relPath.endsWith('.css')) {
+    fs.copyFileSync(from, to);
+    copiedFiles.push(relPath);
+    return;
+  }
+
   const depth = relPath.split('/').length - 1;
   const code = rewriteImports(fs.readFileSync(from, 'utf8'), depth);
   fs.writeFileSync(to, code);
   copiedFiles.push(relPath);
 
-  // Pull in local helpers this figure imports — anything still relative
-  // after the rewrite (runtime-owned imports now point at ../runtime and
-  // the registry stays registry) that resolves inside src/figures/,
-  // e.g. ./lib/geometry, ./_twoMoons, ../_twoMoons from inline/.
-  for (const m of code.matchAll(/(?:from|import)\s+'(\.{1,2}\/[^']+)'/g)) {
+  // Pull in local helpers (ts, tsx, css) imported by this figure.
+  for (const m of code.matchAll(/(?:from|import)\s+['"](\.{1,2}\/[^'"]+)['"]/g)) {
     const spec = m[1];
     if (spec.includes('/runtime')) continue;
     if (path.basename(spec) === 'registry') continue;
     const resolved = path.normalize(path.join(path.dirname(relPath), spec));
-    if (resolved.startsWith('..')) continue; // escapes figures/
+    if (resolved.startsWith('..')) continue;
+
+    if (resolved.endsWith('.css')) {
+      if (
+        fs.existsSync(path.join(SRC, 'src', 'figures', resolved)) &&
+        !copiedFiles.includes(resolved)
+      ) {
+        copyFigureFile(resolved);
+      }
+      continue;
+    }
+
     for (const ext of ['.ts', '.tsx']) {
       const rel = resolved + ext;
       if (
@@ -253,7 +286,6 @@ function copyFigureFile(relPath) {
 }
 
 function importRelToFile(imp) {
-  // './BallAndCone' → 'BallAndCone.tsx', './inline/MiniSpark' → 'inline/MiniSpark.tsx'
   const rel = imp.replace(/^\.\//, '');
   for (const ext of ['.tsx', '.ts']) {
     if (fs.existsSync(path.join(SRC, 'src', 'figures', rel + ext))) return rel + ext;
@@ -307,9 +339,11 @@ ${inlineBody}
 };
 `;
 fs.writeFileSync(path.join(figuresDest, 'registry.ts'), registryOut);
-console.log(`figures: copied ${copiedFiles.length} file(s), registry has ${keptFigures.length} block + ${keptInline.length} inline entries`);
+console.log(
+  `figures: copied ${copiedFiles.length} file(s), registry has ${keptFigures.length} block + ${keptInline.length} inline entries`
+);
 
-// ---------------------------------------------------------------- fixtures
+// ---------------------------------------------------------------- fixtures & media
 
 fs.rmSync(dataDest, { recursive: true, force: true });
 if (fs.existsSync(path.join(SRC, 'public', 'data'))) {
@@ -321,13 +355,34 @@ if (fs.existsSync(path.join(SRC, 'public', 'data'))) {
   console.log('fixtures: no public/data directory in source project');
 }
 
+fs.rmSync(mediaDest, { recursive: true, force: true });
+if (fs.existsSync(path.join(SRC, 'public', 'media'))) {
+  fs.mkdirSync(mediaDest, { recursive: true });
+  fs.cpSync(path.join(SRC, 'public', 'media'), mediaDest, { recursive: true });
+  const n = fs.readdirSync(mediaDest).length;
+  console.log(`media: copied ${n} item(s) to public/essays/${slug}/media/`);
+}
+
 // ---------------------------------------------------------------- index.tsx
 
 const indexPath = path.join(essayDir, 'index.tsx');
 if (!fs.existsSync(indexPath)) {
+  const bakedSnippet =
+    bakedCount > 0
+      ? `
+const bakedModules = import.meta.glob('./content/figures/*.json', {
+  import: 'default',
+  eager: true,
+});
+const bakedFigures = Object.values(bakedModules) as BakedFigure[];
+`
+      : '';
+  const bakedTypeImport = bakedCount > 0 ? ', type BakedFigure' : '';
+  const bakedProp = bakedCount > 0 ? '\n      bakedFigures={bakedFigures}' : '';
+
   fs.writeFileSync(
     indexPath,
-    `import { MoonshineEssay, loadArticles } from '../runtime';
+    `import { MoonshineEssay, loadArticles${bakedTypeImport} } from '../runtime';
 import { figures, inlineFigures } from './figures/registry';
 
 const modules = import.meta.glob('./content/*.md', {
@@ -336,14 +391,14 @@ const modules = import.meta.glob('./content/*.md', {
   eager: true,
 });
 const articles = loadArticles(modules as Record<string, string>);
-
+${bakedSnippet}
 export default function Essay() {
   return (
     <MoonshineEssay
       slug="${slug}"
       articles={articles}
       figures={figures}
-      inlineFigures={inlineFigures}
+      inlineFigures={inlineFigures}${bakedProp}
     />
   );
 }

@@ -1,0 +1,252 @@
+/* Shared visual tokens, marks, legends, inline step chips, and stepped-figure
+   controls — matching the building-the-map visual grammar so light and dark
+   stay coherent. */
+
+:root {
+  --ls-c0: #2f5fc4;
+  --ls-c1: #1f8a5b;
+  --ls-c2: #d97706;
+  --ls-c3: #8b5cf6;
+  --ls-c4: #dc2626;
+  --ls-old: #8a8a9e;
+  --ls-noise: #b4b4c4;
+  --ls-joined-mix: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ls-c0: #7fb0ff;
+    --ls-c1: #5fcf9a;
+    --ls-c2: #f5b056;
+    --ls-c3: #c4a7f7;
+    --ls-c4: #f87171;
+    --ls-old: #7e7e96;
+    --ls-noise: #56566e;
+    --ls-joined-mix: #1a1a2e;
+  }
+}
+
+.sg {
+  font-family: var(--heading-font);
+  color: var(--text);
+}
+
+.sg-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--fig-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  touch-action: pan-y;
+}
+
+.sg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.sg-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.sg-group-label {
+  font-size: 13px;
+  color: var(--text-2);
+  margin-right: 2px;
+}
+
+.sg-controls button {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--fig-bg);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.sg-controls button:hover {
+  border-color: var(--text-2);
+  color: var(--text);
+}
+
+.sg-controls button[aria-pressed='true'] {
+  color: var(--text);
+  border-color: var(--text);
+  background: color-mix(in srgb, var(--text) 6%, var(--fig-bg));
+  font-weight: 600;
+}
+
+.sg-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.sg-slider-wrap input[type='range'] {
+  width: 130px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.sg-slider-val {
+  font-family: var(--mono-font);
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 600;
+  min-width: 2.2em;
+}
+
+.sg-say {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--text);
+  min-height: 3.1em;
+}
+
+.article .sg-say {
+  margin: 10px 0 0;
+}
+
+.sg-say b {
+  font-weight: 600;
+}
+
+/* Shared SVG marks */
+.kit-centroid {
+  stroke-linejoin: round;
+}
+
+.kit-region {
+  fill-opacity: 0.08;
+  stroke-opacity: 0.72;
+  stroke-width: 1.4;
+}
+
+.kit-link {
+  stroke-width: 1.2;
+  fill: none;
+}
+
+.kit-svg-label {
+  font-family: var(--heading-font);
+  fill: var(--text);
+  font-weight: 600;
+  user-select: none;
+  pointer-events: none;
+}
+
+.kit-svg-sub {
+  font-family: var(--heading-font);
+  fill: var(--text-2);
+  font-weight: 400;
+  user-select: none;
+  pointer-events: none;
+}
+
+.kit-halo {
+  paint-order: stroke;
+  stroke: var(--fig-bg);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+.kit-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 10px;
+  font-family: var(--heading-font);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.kit-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.kit-legend-mark {
+  flex: none;
+  overflow: visible;
+}
+
+/* Inline step chip: the step's icon beside its name, mid-sentence. */
+.kit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 7px 1px 4px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--fig-bg);
+  color: var(--text);
+  font-family: var(--heading-font);
+  font-size: 0.84em;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  vertical-align: baseline;
+  cursor: help;
+}
+
+.kit-chip[data-bare='true'] {
+  padding: 2px 3px;
+  cursor: default;
+}
+
+.kit-chip .mn-dg-glyph-inline {
+  vertical-align: middle;
+}
+
+.figure-title .inline-viz {
+  margin: 0 0.35rem 0 0;
+  vertical-align: -0.2em;
+}
+
+/* Two-panel layout helper */
+.kit-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .kit-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kit-panel {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.article .kit-panel-title {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.kit-panel-title span {
+  font-weight: 400;
+  color: var(--text-2);
+}

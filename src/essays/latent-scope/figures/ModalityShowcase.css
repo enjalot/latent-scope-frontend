@@ -1,0 +1,45 @@
+.ls-mod-tabs {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.ls-mod-frame {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.ls-mod-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 820;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.ls-mod-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--fig-bg);
+  font-size: 13px;
+}
+
+.ls-mod-ds {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ls-mod-pipe {
+  font-family: var(--mono-font);
+  font-size: 13px !important;
+  color: var(--text-2);
+  background: transparent !important;
+  padding: 0 !important;
+}

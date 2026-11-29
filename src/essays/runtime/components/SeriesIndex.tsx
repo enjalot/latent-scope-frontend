@@ -19,7 +19,7 @@ export default function SeriesIndex({ articles }: Props) {
   const cards = sorted.filter((a) => a.slug !== intro?.slug);
 
   useEffect(() => {
-    if (intro) document.title = intro.title;
+    if (intro) document.title = `${intro.title} — Latent Estate`;
   }, [intro]);
 
   if (!intro) {

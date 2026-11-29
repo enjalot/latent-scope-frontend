@@ -217,19 +217,19 @@
   --copy-button-text-color: #757575;
 
 
-  font-family: Roboto, Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color: #e8e6dd;
+  background-color: #141522;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-y: hidden;
 
   --text-shadow-for-bars: 
     0 0 1px white,
@@ -243,26 +243,17 @@
 
 a {
   font-weight: 500;
-  color: #646cff;
+  color: #2563eb;
   text-decoration: inherit;
 }
 a:hover {
-  color: #535bf2;
+  color: #1d4ed8;
 }
 
 body {
   margin: 0;
-  /* display: flex; */
-  /* place-items: center; */
   min-width: 320px;
   min-height: 100vh;
-  overflow-y: hidden;
-  scrollbar-width: none; /* For Firefox */
-  -ms-overflow-style: none; /* For Internet Explorer and Edge */
-  
-  &::-webkit-scrollbar {
-    display: none; /* For Chrome, Safari, and Opera */
-  }
 }
 
 h1 {
@@ -270,26 +261,24 @@ h1 {
   line-height: 1.1;
 }
 
-
 button {
   border-radius: 8px;
   border: 1px solid transparent;
-  /* padding: 0.6em 1.2em; */
   padding: 0.3em 0.6em;
   font-size: 1em;
   font-weight: 500;
-  /* font-family: inherit; */
-  font-family: 'Orbitron', sans-serif;
-  background-color: #1a1a1a;
+  font-family: inherit;
+  background-color: #1c1e30;
   cursor: pointer;
-  transition: border-color 0.25s;
+  transition: border-color 0.2s;
 }
 button:hover {
-  border-color: #646cff;
+  border-color: #2563eb;
 }
 button:focus,
 button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
 }
 
 // .button {
@@ -341,16 +330,15 @@ button:focus-visible {
 
 @media (prefers-color-scheme: light) {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    color: #1a1a2e;
+    background-color: #fafafa;
   }
   a:hover {
-    color: #747bff;
+    color: #1d4ed8;
   }
   button {
-    background-color: #f9f9f9;
+    background-color: #f4f4f6;
   }
- 
 }
 
 
@@ -373,8 +361,16 @@ button:focus-visible {
 
 @media (prefers-color-scheme: dark) {
   :root {
-    color: rgba(255, 255, 255, 0.87);
-    background-color: #242424;
+    color: #e8e6dd;
+    background-color: #141522;
+  }
+  a {
+    color: #60a5fa;
+  }
+  a:hover {
+    color: #93c5fd;
+  }
+  :root {
 
     // Background colors
     --color-background-overlay: rgba(23, 10, 122, 0.6);

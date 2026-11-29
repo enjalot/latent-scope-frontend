@@ -1,0 +1,431 @@
+/* Shared styles for the interleaved step figures (StepGuide.tsx) and RoomSpacing.tsx.
+   Uses article tokens + --set-* palette from arrivals.css so light and dark stay coherent. */
+
+.sg {
+  font-family: var(--heading-font);
+  color: var(--text);
+}
+
+.sg-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+@media (max-width: 680px) {
+  .sg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sg-panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sg-panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.sg-panel-title span {
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+.sg-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--fig-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  touch-action: pan-y;
+}
+
+.sg-panel .sg-svg {
+  border: none;
+  background: transparent;
+}
+
+.sg-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+.sg-bar-row {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) 74px;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sg-bar-row:hover,
+.sg-bar-row[data-active='true'] {
+  background: var(--fig-bg);
+  border-color: var(--border);
+}
+
+.sg-bar-row[data-kept='true'] .sg-bar-name {
+  font-weight: 600;
+}
+
+.sg-bar-name {
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sg-bar-track {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--fig-bg);
+  border: 1px solid var(--border);
+  overflow: visible;
+}
+
+.sg-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.sg-bar-thr {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 0;
+  border-left: 1.5px dashed var(--text-2);
+  pointer-events: none;
+}
+
+.sg-bar-stat {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--text-2);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sg-bar-stat strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.sg-novelty-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sg-scen-row {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.sg-scen-row:hover {
+  border-color: var(--text-2);
+}
+
+.sg-scen-row[data-active='true'] {
+  border-color: var(--text);
+  background: var(--fig-bg);
+  box-shadow: 0 0 0 1px var(--text);
+}
+
+.sg-scen-row[data-dimmed='true'] {
+  opacity: 0.35;
+}
+
+.sg-scen-svg {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  background: var(--fig-bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.sg-scen-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sg-swatch-cross {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .sg-scen-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .sg-scen-svg {
+    max-width: 100%;
+  }
+}
+
+.sg-outcomes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sg-outcome-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--fig-bg);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.sg-outcome-row:hover,
+.sg-outcome-row[data-active='true'] {
+  border-color: var(--text);
+}
+
+.sg-outcome-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.sg-outcome-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.sg-verdict {
+  font-size: 13px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.sg-verdict[data-kept='true'] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.sg-outcome-why {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+.sg-thr-note {
+  font-size: 13px;
+  color: var(--text-2);
+  margin: 2px 0 0;
+}
+
+.sg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.sg-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.sg-group-label {
+  font-size: 13px;
+  color: var(--text-2);
+  margin-right: 2px;
+}
+
+.sg-controls button {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--fig-bg);
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.sg-controls button[aria-pressed='true'] {
+  color: var(--text);
+  border-color: var(--text);
+  font-weight: 600;
+}
+
+.sg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.sg-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sg-swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.sg-swatch-ring {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--map-old);
+}
+
+.sg-swatch-diamond {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border: 2px solid var(--set-0);
+}
+
+.sg-say {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+  min-height: 3.1em;
+}
+
+.sg-say b {
+  font-weight: 600;
+}
+
+/* SVG element classes inside StepGuide & RoomSpacing */
+/* .sg-room (an existing room) is drawn by kit/kit.css, shared with the Part I figures. */
+
+.sg-room-new {
+  fill-opacity: 0.08;
+  stroke-width: 2;
+}
+
+.sg-ghost {
+  fill: none;
+  stroke: var(--map-old);
+  stroke-opacity: 0.45;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+
+.sg-tether {
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+  stroke-opacity: 0.7;
+}
+
+.sg-old-pt {
+  fill: var(--map-old);
+  opacity: 0.52;
+}
+
+.sg-cen {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.3;
+  opacity: 0.75;
+}
+
+.sg-link {
+  stroke-width: 1.3;
+  stroke-dasharray: 3 3;
+  opacity: 0.7;
+}
+
+.sg-arrow {
+  stroke-width: 2.2;
+  fill: none;
+}
+
+.sg-map-label {
+  font-family: var(--heading-font);
+  fill: var(--text-2);
+  font-weight: 500;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sg-map-label-new {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  pointer-events: none;
+  user-select: none;
+}
+
+.fits-pick-inline {
+  margin-bottom: 10px;
+}

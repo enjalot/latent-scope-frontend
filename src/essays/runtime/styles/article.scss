@@ -1,15 +1,20 @@
 /* Article-shaped layout: a 740px column of prose with figures that can
-   break out wider via .figure-wide. Ported from the moonshine template's
-   article.css, scoped under .mn-article-root via Sass nesting so nothing
-   leaks into the rest of the app. The template's dev-only authoring
-   chrome styles (.mn-block, .mn-edit, .mn-knobs, HUD, comments) are
-   intentionally dropped — that code was not ported. */
+   break out wider via .figure-wide or full-bleed via .figure-full.
+   Scoped under .mn-article-root via Sass nesting so nothing leaks into
+   the Scope explorer app. */
+
+@keyframes mn-dg-march {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
 
 .mn-article-root {
   .article {
     max-width: var(--article-width);
     margin: 0 auto;
-    padding: 2rem 1.25rem 6rem;
+    padding: 2.5rem 1.25rem 6rem;
+    --breakout: min(2rem, max(0px, (100vw - 100%) / 2 - 1rem));
   }
 
   .article h1,
@@ -54,11 +59,12 @@
   .article pre {
     background: var(--fig-bg);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: 6px;
     padding: 1rem;
     overflow-x: auto;
     font-family: var(--mono-font);
-    font-size: 0.9rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
   .article pre code {
     background: none;
@@ -68,8 +74,20 @@
   .article blockquote {
     border-left: 3px solid var(--border);
     padding-left: 1rem;
-    margin: 1rem 0;
+    margin: 1.25rem 0;
     color: var(--text-2);
+  }
+
+  .article p > img:only-child {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 2rem auto;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .article img {
+    max-width: 100%;
   }
 
   .lede {
@@ -77,6 +95,94 @@
     font-size: 1.15rem;
     color: var(--text-2);
     margin: 0 0 2rem;
+  }
+
+  /* Tables ------------------------------------------------------------- */
+
+  .mn-table {
+    margin: 1.75rem 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background:
+      linear-gradient(to right, var(--bg) 30%, transparent) left / 2rem 100% no-repeat local,
+      linear-gradient(to left, var(--bg) 30%, transparent) right / 2rem 100% no-repeat local,
+      linear-gradient(to right, var(--shadow-edge), transparent) left / 0.75rem 100% no-repeat scroll,
+      linear-gradient(to left, var(--shadow-edge), transparent) right / 0.75rem 100% no-repeat scroll;
+  }
+
+  .mn-table-wide {
+    margin-left: calc(-1 * var(--breakout));
+    margin-right: calc(-1 * var(--breakout));
+    padding: 0 var(--breakout);
+  }
+
+  .article table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--heading-font);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .article th,
+  .article td {
+    padding: 0.5rem 0.9rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .article th:first-child,
+  .article td:first-child {
+    padding-left: 0;
+  }
+  .article th:last-child,
+  .article td:last-child {
+    padding-right: 0;
+  }
+
+  .article thead th {
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.01em;
+    color: var(--text-2);
+    vertical-align: bottom;
+    border-bottom: 1.5px solid var(--text-2);
+  }
+
+  .article tbody td {
+    border-bottom: 1px solid var(--border);
+  }
+  .article tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .article tbody tr:hover td {
+    background: var(--row-hover);
+  }
+
+  .article th.num,
+  .article td.num {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .article th[align='right'],
+  .article td[align='right'] {
+    text-align: right;
+  }
+  .article th[align='center'],
+  .article td[align='center'] {
+    text-align: center;
+  }
+  .article td strong {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .article td code {
+    font-size: 0.85em;
+    white-space: nowrap;
+  }
+  .article table + p,
+  .mn-table + p {
+    margin-top: 0;
   }
 
   /* Figures ------------------------------------------------------------ */
@@ -94,8 +200,16 @@
   }
 
   .figure-wide {
-    margin-left: -2rem;
-    margin-right: -2rem;
+    margin-left: calc(-1 * var(--breakout));
+    margin-right: calc(-1 * var(--breakout));
+  }
+
+  .figure-full {
+    width: min(1420px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    margin-left: calc(50% - min(710px, calc(50vw - 16px)));
+    margin-right: calc(50% - min(710px, calc(50vw - 16px)));
+    box-sizing: border-box;
   }
 
   .figure-hovered {
@@ -105,6 +219,14 @@
   .figure-pinned {
     border-color: var(--accent);
     box-shadow: 0 0 0 2px var(--accent-light);
+  }
+
+  .figure-title :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--heading-font);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 0.75rem;
   }
 
   .figure-caption {
@@ -117,13 +239,11 @@
     margin: 0;
   }
 
-  /* Interaction hint under a figure's canvas, above the caption. */
   .figure-hint {
     font-family: var(--heading-font);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     color: var(--text-2);
     margin: 0.35rem 0 0;
-    opacity: 0.8;
   }
 
   .figure-missing {
@@ -183,6 +303,344 @@
     padding: 0 4px;
     font-size: 0.85em;
     line-height: normal;
+  }
+
+  /* Diagrams (DiagramFigure) ------------------------------------------- */
+
+  .mn-diagram-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mn-diagram-scroll.is-scrolling {
+    background:
+      linear-gradient(to right, var(--fig-bg) 30%, transparent) left / 2rem 100% no-repeat local,
+      linear-gradient(to left, var(--fig-bg) 30%, transparent) right / 2rem 100% no-repeat local,
+      linear-gradient(to right, var(--shadow-edge), transparent) left / 0.75rem 100% no-repeat scroll,
+      linear-gradient(to left, var(--shadow-edge), transparent) right / 0.75rem 100% no-repeat scroll;
+  }
+  .mn-diagram-scroll-hint {
+    position: sticky;
+    left: 0;
+    margin: 0.25rem 0 0;
+    font-family: var(--heading-font);
+    font-size: 0.8125rem;
+    color: var(--text-2);
+  }
+  .mn-diagram-flow {
+    position: relative;
+    width: 100%;
+  }
+  .mn-diagram-flow > svg {
+    display: block;
+  }
+  .mn-dg-shape {
+    fill: var(--fig-bg);
+    stroke: var(--text);
+    stroke-width: 1.25;
+    transition: fill 0.2s, stroke 0.2s;
+  }
+  .mn-dg-label {
+    font-family: var(--heading-font);
+    font-size: 15px;
+    font-weight: 500;
+    fill: var(--text);
+  }
+  .mn-dg-node[data-kind='data'] .mn-dg-shape {
+    stroke: var(--text-2);
+    stroke-dasharray: 5 3.5;
+  }
+  .mn-dg-node[data-kind='store'] .mn-dg-shape {
+    fill: var(--accent-light);
+    stroke: var(--text-2);
+  }
+  .mn-dg-node[data-kind='external'] .mn-dg-shape {
+    stroke: var(--text-2);
+    stroke-dasharray: 0.5 3;
+    stroke-linecap: round;
+    stroke-width: 1.6;
+  }
+  .mn-dg-node[data-kind='external'] .mn-dg-label {
+    fill: var(--text-2);
+  }
+  .mn-dg-shape-inner {
+    display: none;
+  }
+  .mn-dg-node[data-kind='decision'] .mn-dg-shape {
+    stroke-width: 1;
+  }
+  .mn-dg-node[data-kind='decision'] .mn-dg-shape-inner {
+    display: inline;
+  }
+  .mn-dg-node[data-kind='accent'] .mn-dg-shape {
+    fill: var(--accent-light);
+    stroke: var(--accent);
+  }
+  .mn-dg-node[data-kind='note'] .mn-dg-shape {
+    fill: var(--note-bg);
+    stroke: var(--note-border);
+  }
+  .mn-dg-node[data-kind='note'] .mn-dg-label {
+    font-weight: 400;
+  }
+  .mn-dg-node {
+    --dg-tone: var(--text);
+  }
+  .mn-dg-node[data-on~='tone-flow'],
+  .mn-dg-glyph-inline[data-tone='flow'] {
+    --dg-tone: var(--dg-flow);
+  }
+  .mn-dg-node[data-on~='tone-data'],
+  .mn-dg-glyph-inline[data-tone='data'] {
+    --dg-tone: var(--dg-data);
+  }
+  .mn-dg-node[data-on~='tone-control'],
+  .mn-dg-glyph-inline[data-tone='control'] {
+    --dg-tone: var(--dg-control);
+  }
+  .mn-dg-node[data-on~='tone-access'],
+  .mn-dg-glyph-inline[data-tone='access'] {
+    --dg-tone: var(--dg-access);
+  }
+  .mn-dg-node[data-kind='tile'] .mn-dg-shape {
+    stroke: var(--border);
+    stroke-width: 1.5;
+    filter: drop-shadow(0 1px 1.5px var(--shadow-edge));
+  }
+  .mn-dg-node[data-on~='dashed'] .mn-dg-shape {
+    stroke: var(--text-2);
+    stroke-dasharray: 5 3.5;
+    filter: none;
+  }
+  .mn-dg-glyph {
+    color: var(--dg-tone, var(--text));
+    fill: color-mix(in srgb, currentColor 14%, transparent);
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .mn-dg-glyph * {
+    vector-effect: non-scaling-stroke;
+  }
+  .mn-dg-glyph-line {
+    fill: none;
+  }
+  .mn-dg-glyph-text {
+    font-family: var(--heading-font);
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--dg-tone, var(--text));
+    stroke: none;
+  }
+  .mn-dg-glyph-inline {
+    --dg-tone: var(--text);
+    vertical-align: -0.18em;
+  }
+  .mn-dg-tile-label {
+    font-family: var(--heading-font);
+    font-size: 15px;
+    font-weight: 500;
+    fill: var(--text);
+  }
+  .mn-dg-node[data-on~='dashed'] .mn-dg-tile-label {
+    fill: var(--text-2);
+  }
+  .mn-dg-badge rect {
+    fill: var(--text);
+  }
+  .mn-dg-badge text {
+    font-family: var(--heading-font);
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--bg);
+  }
+  .mn-dg-halo {
+    fill: none;
+    stroke: var(--accent-light);
+    stroke-width: 6;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .mn-dg-node[data-on~='active'] .mn-dg-halo {
+    opacity: 1;
+  }
+  .mn-dg-node[data-on~='active'] .mn-dg-shape {
+    fill: var(--accent-light);
+    stroke: var(--accent);
+  }
+  .mn-dg-node[data-on~='detail'] {
+    cursor: help;
+    outline: none;
+  }
+  .mn-dg-node[data-on~='detail']:focus-visible .mn-dg-halo {
+    opacity: 1;
+  }
+  .mn-dg-detail {
+    position: absolute;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: max-content;
+    max-width: 260px;
+    padding: 0.45rem 0.6rem;
+    font-family: var(--heading-font);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text);
+    background: var(--fig-bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    box-shadow: 0 4px 14px var(--shadow-edge);
+    pointer-events: none;
+  }
+  .mn-dg-group,
+  .mn-dg-group-label {
+    --dg-zone: var(--border);
+    --dg-zone-ink: var(--text-2);
+  }
+  .mn-dg-group[data-on~='tone-flow'],
+  .mn-dg-group-label[data-on~='tone-flow'] {
+    --dg-zone: var(--dg-flow);
+    --dg-zone-ink: var(--dg-flow);
+  }
+  .mn-dg-group[data-on~='tone-data'],
+  .mn-dg-group-label[data-on~='tone-data'] {
+    --dg-zone: var(--dg-data);
+    --dg-zone-ink: var(--dg-data);
+  }
+  .mn-dg-group[data-on~='tone-control'],
+  .mn-dg-group-label[data-on~='tone-control'] {
+    --dg-zone: var(--dg-control);
+    --dg-zone-ink: var(--dg-control);
+  }
+  .mn-dg-group[data-on~='tone-access'],
+  .mn-dg-group-label[data-on~='tone-access'] {
+    --dg-zone: var(--dg-access);
+    --dg-zone-ink: var(--dg-access);
+  }
+  .mn-dg-group-box {
+    fill: none;
+    stroke: var(--dg-zone);
+    stroke-width: 1.5;
+    transition: stroke 0.2s;
+  }
+  .mn-dg-group-corners {
+    display: none;
+    fill: none;
+    stroke: var(--dg-zone-ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .mn-dg-group[data-kind='corners'] .mn-dg-group-box {
+    stroke: none;
+  }
+  .mn-dg-group[data-kind='corners'] .mn-dg-group-corners {
+    display: inline;
+  }
+  .mn-dg-group[data-kind='tint'] .mn-dg-group-box {
+    fill: color-mix(in srgb, var(--dg-zone-ink) 9%, transparent);
+    stroke: none;
+  }
+  .mn-dg-group[data-kind='dashed'] .mn-dg-group-box {
+    stroke: var(--dg-zone-ink);
+    stroke-dasharray: 6 5;
+  }
+  .mn-dg-group-label {
+    font-family: var(--heading-font);
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--dg-zone-ink);
+    stroke: var(--fig-bg);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    pointer-events: none;
+  }
+  .mn-dg-group[data-on~='active'] .mn-dg-group-box,
+  .mn-dg-annot[data-on~='active'] .mn-dg-annot-box {
+    stroke: var(--accent);
+  }
+  .mn-dg-annot-box {
+    fill: none;
+    stroke: none;
+  }
+  .mn-dg-annot-text {
+    font-family: var(--heading-font);
+    font-size: 14px;
+    fill: var(--text-2);
+  }
+  .mn-dg-annot[data-kind='note'] .mn-dg-annot-box {
+    fill: var(--note-bg);
+    stroke: var(--note-border);
+  }
+  .mn-dg-annot[data-kind='note'] .mn-dg-annot-text {
+    fill: var(--text);
+  }
+  .mn-dg-edge-hit {
+    fill: none;
+    stroke: none;
+  }
+  .mn-dg-edge,
+  .mn-dg-edge-label {
+    --dg-link: var(--text-2);
+  }
+  .mn-dg-edge[data-kind='flow'],
+  .mn-dg-edge-label[data-kind='flow'] {
+    --dg-link: var(--dg-flow);
+  }
+  .mn-dg-edge[data-kind='data'],
+  .mn-dg-edge-label[data-kind='data'] {
+    --dg-link: var(--dg-data);
+  }
+  .mn-dg-edge[data-kind='control'],
+  .mn-dg-edge-label[data-kind='control'] {
+    --dg-link: var(--dg-control);
+  }
+  .mn-dg-edge[data-kind='access'],
+  .mn-dg-edge-label[data-kind='access'] {
+    --dg-link: var(--dg-access);
+  }
+  .mn-dg-edge-line {
+    fill: none;
+    stroke: var(--dg-link);
+    stroke-width: 1.6;
+  }
+  .mn-dg-arrow,
+  .mn-dg-chevron {
+    fill: var(--dg-link);
+  }
+  .mn-dg-edge[data-on~='dashed'] .mn-dg-edge-line {
+    stroke-dasharray: 5 4;
+  }
+  .mn-dg-edge[data-on~='animated'] .mn-dg-edge-line {
+    stroke-dasharray: 5 5;
+    animation: mn-dg-march 0.5s linear infinite;
+  }
+  .mn-dg-edge[data-on~='active'] .mn-dg-edge-line {
+    stroke: var(--accent);
+    stroke-width: 2.2;
+  }
+  .mn-dg-edge[data-on~='active'] .mn-dg-arrow,
+  .mn-dg-edge[data-on~='active'] .mn-dg-chevron {
+    fill: var(--accent);
+  }
+  .mn-dg-edge-label rect {
+    fill: var(--fig-bg);
+  }
+  .mn-dg-edge-label text {
+    font-family: var(--heading-font);
+    font-size: 13px;
+    fill: var(--text-2);
+  }
+  .mn-dg-edge-label:not([data-kind='plain']) text {
+    fill: var(--dg-link);
+  }
+  .mn-dg-edge[data-on~='active'] .mn-dg-edge-label text {
+    fill: var(--accent);
+    font-weight: 600;
+  }
+  .mn-diagram-loading {
+    min-height: 120px;
   }
 
   /* Series index cards ------------------------------------------------- */
@@ -253,8 +711,6 @@
     margin: 0 0 0.5rem;
   }
 
-  /* Moonshine attribution -------------------------------------------- */
-
   .moonshine-footer {
     margin-top: 4rem;
     padding-top: 1.25rem;
@@ -273,6 +729,16 @@
   }
   .article .moonshine-footer a:hover {
     text-decoration-color: var(--text-2);
+  }
+
+  @media (max-width: 720px) {
+    .figure-full {
+      width: auto;
+      max-width: none;
+      margin-left: 0;
+      margin-right: 0;
+      padding: 0.9rem;
+    }
   }
 
   @media (max-width: 640px) {

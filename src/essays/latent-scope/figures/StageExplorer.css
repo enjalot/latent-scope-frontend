@@ -1,0 +1,200 @@
+.ls-walkthrough {
+  font-family: var(--heading-font);
+  color: var(--text);
+}
+
+.ls-stage-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.ls-stage-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--fig-bg);
+  color: var(--text-2);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    box-shadow 0.15s,
+    color 0.15s;
+}
+
+.ls-stage-tab:hover {
+  border-color: var(--text-2);
+  color: var(--text);
+}
+
+.ls-stage-tab.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+  color: var(--text);
+}
+
+.ls-stage-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.ls-stage-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ls-stage-num {
+  font-family: var(--mono-font);
+  font-size: 13px;
+  line-height: 1.1;
+  color: var(--text-2);
+}
+
+.ls-stage-tab.is-active .ls-stage-num {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ls-stage-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ls-stage-panel {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.ls-stage-shot-wrap {
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.ls-stage-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 820;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.ls-stage-shot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--fig-bg);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.ls-stage-shot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.ls-stage-shot-cap {
+  color: var(--text-2);
+}
+
+.ls-stage-summary {
+  margin: 0 0 12px !important;
+  font-family: var(--body-font);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.ls-stage-block {
+  margin-bottom: 10px;
+}
+
+.ls-stage-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: 4px;
+}
+
+.ls-stage-code {
+  margin: 0 !important;
+  padding: 9px 12px !important;
+  font-size: 13px !important;
+  background: var(--bg) !important;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.ls-stage-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.ls-stage-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ls-file-pill {
+  font-family: var(--mono-font);
+  font-size: 13px !important;
+  padding: 2px 7px !important;
+  background: var(--bg) !important;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+}
+
+.ls-stage-tip {
+  margin: 0 !important;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+@media (max-width: 780px) {
+  .ls-stage-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ls-stage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .ls-stage-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
